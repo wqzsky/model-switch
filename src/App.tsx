@@ -41,9 +41,11 @@ function App() {
 
   async function loadConfig() {
     try {
-      const result = await invoke<AppConfig>("get_config");
-      setProfiles(result.profiles);
-      setActiveProfile(result.active_profile || "");
+      const result = await invoke<Profile[]>("list_profiles");
+      setProfiles(result);
+      if (result.length > 0) {
+        setActiveProfile(result[0].id);
+      }
     } catch (error) {
       console.error("Failed to load config:", error);
       setWarningMessage("加载配置失败");
