@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="100" fill="#00d9ff"/>
-  <text x="256" y="320" font-size="200" text-anchor="middle" fill="#1a1a2e" font-weight="bold">MS</text>
+  <rect width="512" height="512" rx="100" fill="#1a1a2e"/>
+  <circle cx="192" cy="256" r="120" fill="#d6a975"/>
+  <circle cx="320" cy="256" r="120" fill="#00d9ff"/>
+  <text x="192" y="280" font-size="120" text-anchor="middle" fill="#1a1a2e" font-weight="bold">C</text>
+  <text x="320" y="280" font-size="120" text-anchor="middle" fill="#1a1a2e" font-weight="bold">C</text>
 </svg>
