@@ -163,17 +163,43 @@ ollama pull qwen2.5-coder:7b
   "version": "1.0",
   "profiles": [
     {
-      "id": "claude-work",
-      "name": "🏢 工作 - Claude",
+      "id": "ali-bailian-claude",
+      "name": "🔮 阿里云百炼 - Claude 兼容",
       "provider": "anthropic",
-      "model": "claude-sonnet-4-5-20250929",
-      "api_key_ref": "keychain://anthropic-work"
+      "model": "qwen-max",
+      "endpoint": "https://coding.dashscope.aliyuncs.com/apps/anthropic",
+      "api_key_ref": "keychain://ali-bailian-key",
+      "metadata": {
+        "compatible_with": ["claude", "cursor"],
+        "protocol": "anthropic"
+      }
     },
     {
-      "id": "gemini-fast",
-      "name": "⚡ 快速 - Gemini",
-      "provider": "google",
-      "model": "gemini-2.0-flash"
+      "id": "ali-bailian-cursor",
+      "name": "🔮 阿里云百炼 - Cursor 兼容",
+      "provider": "openai",
+      "model": "qwen-max",
+      "endpoint": "https://coding.dashscope.aliyuncs.com/v1",
+      "api_key_ref": "keychain://ali-bailian-key",
+      "metadata": {
+        "compatible_with": ["cursor"],
+        "protocol": "openai"
+      }
+    },
+    {
+      "id": "claude-official",
+      "name": "🤖 Claude - 官方",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "api_key_ref": "keychain://anthropic-key"
+    },
+    {
+      "id": "minimax-main",
+      "name": "🤖 Minimax",
+      "provider": "custom",
+      "model": "abab6.5-chat",
+      "endpoint": "https://api.minimax.chat/v1",
+      "api_key_ref": "keychain://minimax-key"
     },
     {
       "id": "ollama-local",
@@ -181,13 +207,6 @@ ollama pull qwen2.5-coder:7b
       "provider": "ollama",
       "model": "qwen2.5-coder:7b",
       "endpoint": "http://localhost:11434"
-    },
-    {
-      "id": "openrouter-backup",
-      "name": "🔄 备用 - OpenRouter",
-      "provider": "openrouter",
-      "model": "meta-llama/llama-3-70b-instruct",
-      "api_key_ref": "keychain://openrouter"
     }
   ]
 }

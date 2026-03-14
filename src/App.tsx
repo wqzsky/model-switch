@@ -67,10 +67,36 @@ function App() {
     if (warnings.length > 0) {
       setWarningMessage(warnings.join(" "));
     } else if (result.applied_targets.length > 0) {
-      setWarningMessage(`已同步到：${result.applied_targets.join("、")}`);
+      setWarningMessage("配置已切换并同步");
     } else {
       setWarningMessage(null);
     }
+  }
+
+  const [expandedProviders, setExpandedProviders] = useState<Set<string>>(new Set());
+
+  function getProviderName(provider: string): string {
+    const names: Record<string, string> = {
+      anthropic: '🦙 Anthropic (Claude)',
+      openai: '🔵 百炼 Coding Plan',
+      google: '🟢 Google (Gemini)',
+      openrouter: '🌐 OpenRouter',
+      ollama: '🏠 Ollama (本地)',
+      custom: '⚙️ 自定义',
+    };
+    return names[provider] || provider;
+  }
+
+  function toggleProvider(provider: string) {
+    setExpandedProviders(prev => {
+      const next = new Set(prev);
+      if (next.has(provider)) {
+        next.delete(provider);
+      } else {
+        next.add(provider);
+      }
+      return next;
+    });
   }
 
   async function switchProfile(profileId: string) {
@@ -202,45 +228,62 @@ function App() {
               </button>
             </div>
           ) : (
-            <div className="profile-list">
-              {profiles.map((profile) => (
-                <div
-                  key={profile.id}
-                  className={`profile-card ${
-                    activeProfile === profile.id ? "active" : ""
-                  }`}
-                >
-                  <div className="profile-card-body" onClick={() => switchProfile(profile.id)}>
-                    <div className="profile-header">
-                      <h3>{profile.name}</h3>
-                      <span className="provider-badge">{profile.provider}</span>
-                    </div>
-                    <div className="profile-details">
-                      <p className="model-name">{profile.model}</p>
-                      {profile.endpoint && (
-                        <p className="endpoint">{profile.endpoint}</p>
-                      )}
-                    </div>
-                    {activeProfile === profile.id && (
-                      <span className="active-indicator">● Active</span>
-                    )}
+            <div className="provider-groups">
+              {Object.entries(
+                profiles.reduce<Record<string, Profile[]>>((acc, profile) => {
+                  const provider = profile.provider;
+                  if (!acc[provider]) acc[provider] = [];
+                  acc[provider].push(profile);
+                  return acc;
+                }, {})
+              ).map(([provider, providerProfiles]) => (
+                <div key={provider} className="provider-group">
+                  <div className="provider-group-header" onClick={() => toggleProvider(provider)}>
+                    <span className="provider-group-name">{getProviderName(provider)}</span>
+                    <span className="provider-expand-icon">{expandedProviders.has(provider) ? '▼' : '▶'}</span>
                   </div>
-                  <div className="profile-actions">
-                    <button 
-                      className="btn-icon btn-edit"
-                      onClick={() => startEdit(profile)}
-                      title="编辑"
-                    >
-                      ✏️
-                    </button>
-                    <button 
-                      className="btn-icon btn-delete"
-                      onClick={() => setDeletingProfile(profile)}
-                      title="删除"
-                      disabled={activeProfile === profile.id}
-                    >
-                      🗑️
-                    </button>
+                  <div className={`provider-profiles ${expandedProviders.has(provider) ? 'expanded' : ''}`}>
+                    {providerProfiles.map((profile) => (
+                      <div
+                        key={profile.id}
+                        className={`profile-card ${
+                          activeProfile === profile.id ? "active" : ""
+                        }`}
+                      >
+                        <div className="profile-card-body" onClick={() => switchProfile(profile.id)}>
+                          <div className="profile-header">
+                            <h3>{profile.name}</h3>
+                            <span className="provider-badge">{profile.provider}</span>
+                          </div>
+                          <div className="profile-details">
+                            <p className="model-name">{profile.model}</p>
+                            {profile.endpoint && (
+                              <p className="endpoint">{profile.endpoint}</p>
+                            )}
+                          </div>
+                          {activeProfile === profile.id && (
+                            <span className="active-indicator">● Active</span>
+                          )}
+                        </div>
+                        <div className="profile-actions">
+                          <button 
+                            className="btn-icon btn-edit"
+                            onClick={() => startEdit(profile)}
+                            title="编辑"
+                          >
+                            ✏️
+                          </button>
+                          <button 
+                            className="btn-icon btn-delete"
+                            onClick={() => setDeletingProfile(profile)}
+                            title="删除"
+                            disabled={activeProfile === profile.id}
+                          >
+                            🗑️
+                          </button>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               ))}

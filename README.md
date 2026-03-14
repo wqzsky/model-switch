@@ -9,6 +9,8 @@ AI Model Configuration Manager for Mac
 - ✅ Mac Keychain 安全存储 API Key
 - ✅ 纯本地存储，无云端同步
 - ✅ 轻量级桌面应用
+- ✅ **自动适配 Cursor 和 Claude Code**
+- ✅ **支持阿里云百炼双协议**（Anthropic/OpenAI 兼容）
 
 ## 安装
 
@@ -37,16 +39,36 @@ npm run tauri build
 
 ### 配置示例
 
+#### 阿里云百炼（推荐）- 自动适配 Cursor + Claude
+
 ```yaml
-active_profile: claude-work
+active_profile: ali-bailian-claude
 
 profiles:
-  - id: claude-work
-    name: 工作 - Claude
+  # 兼容 Anthropic 协议 - 支持 Claude Code
+  - id: ali-bailian-claude
+    name: 🔮 阿里云百炼 - Claude 兼容
+    provider: anthropic
+    model: qwen-max
+    endpoint: https://coding.dashscope.aliyuncs.com/apps/anthropic
+    api_key_ref: keychain://ali-bailian-key
+    
+  # 兼容 OpenAI 协议 - 支持 Cursor
+  - id: ali-bailian-cursor
+    name: 🔮 阿里云百炼 - OpenAI 兼容
+    provider: openai
+    model: qwen-max
+    endpoint: https://coding.dashscope.aliyuncs.com/v1
+    api_key_ref: keychain://ali-bailian-key
+
+  # Claude 官方
+  - id: claude-official
+    name: Claude - 官方
     provider: anthropic
     model: claude-sonnet-4-5-20250929
-    api_key_ref: keychain://anthropic-work-key
+    api_key_ref: keychain://anthropic-key
     
+  # Ollama 本地
   - id: ollama-local
     name: 本地 - Ollama
     provider: ollama

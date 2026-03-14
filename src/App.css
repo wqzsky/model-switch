@@ -536,3 +536,54 @@
 .btn-icon-text {
   font-size: 1rem;
 }
+
+/* Provider Groups */
+.provider-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.provider-group {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+
+.provider-group-header {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.provider-group-header:hover {
+  opacity: 0.8;
+}
+
+.provider-group-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ccd6f6;
+}
+
+.provider-profiles {
+  display: none;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.provider-profiles.expanded {
+  display: grid;
+}
+
+.provider-expand-icon {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: #8892b0;
+}

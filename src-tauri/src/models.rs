@@ -1,6 +1,12 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct ProfileMetadata {
+    pub compatible_with: Option<Vec<String>>,
+    pub protocol: Option<String>,
+}
+
+#[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct Profile {
     pub id: String,
     pub name: String,
@@ -8,6 +14,8 @@ pub struct Profile {
     pub model: String,
     pub api_key_ref: Option<String>,
     pub endpoint: Option<String>,
+    #[serde(default)]
+    pub metadata: Option<ProfileMetadata>,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
