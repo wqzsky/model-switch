@@ -103,6 +103,14 @@ function App() {
 
   const [expandedProviders, setExpandedProviders] = useState<Set<string>>(new Set());
 
+  // 初始化：展开第一个 provider
+  useEffect(() => {
+    if (profiles.length > 0 && expandedProviders.size === 0) {
+      const firstProvider = profiles[0].provider;
+      setExpandedProviders(new Set([firstProvider]));
+    }
+  }, [profiles]);
+
   function toggleProvider(provider: string) {
     setExpandedProviders(prev => {
       const next = new Set(prev);
