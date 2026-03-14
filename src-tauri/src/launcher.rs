@@ -4,15 +4,18 @@ use std::process::Command;
 pub fn open_claude_code() -> Result<String, String> {
     let env_file = get_env_file_path()?;
 
-    // 使用 AppleScript 打开 iTerm2 并执行命令
+    // 使用 AppleScript 打开 iTerm2 并执行命令，确保环境变量正确加载
     let script = format!(
         r#"tell application "iTerm"
             activate
             create window with default profile
             select first window
             tell current session of current window
+                write text "echo '=== Model Switch ==='"
                 write text "source '{}'"
-                write text "claude"
+                write text "echo 'Model: $ANTHROPIC_MODEL'"
+                write text "echo 'URL: $ANTHROPIC_BASE_URL'"
+                write text "claude --print"
             end tell
         end tell"#,
         env_file.display()
