@@ -1,0 +1,42 @@
+active_profile: ali-bailian-claude-coder
+
+profiles:
+  # Claude 兼容 - 编程
+  - id: ali-bailian-claude-coder
+    name: 🔮 百炼 - Claude 兼容 (编程)
+    provider: anthropic
+    model: qwen3-coder-plus
+    endpoint: https://coding.dashscope.aliyuncs.com/apps/anthropic
+    api_key_ref: keychain://ali-bailian-key
+    
+  # Claude 兼容 - 全能
+  - id: ali-bailian-claude-plus
+    name: 🔮 百炼 - Claude 兼容 (全能)
+    provider: anthropic
+    model: qwen3.5-plus
+    endpoint: https://coding.dashscope.aliyuncs.com/apps/anthropic
+    api_key_ref: keychain://ali-bailian-key
+    
+  # Cursor 兼容 - 编程
+  - id: ali-bailian-cursor-coder
+    name: 🔮 百炼 - Cursor (编程)
+    provider: openai
+    model: qwen3-coder-plus
+    endpoint: https://coding.dashscope.aliyuncs.com/v1
+    api_key_ref: keychain://ali-bailian-key
+    
+  # Cursor 兼容 - Kimi
+  - id: ali-bailian-cursor-kimi
+    name: 🔮 百炼 - Cursor (Kimi)
+    provider: openai
+    model: kimi-k2.5
+    endpoint: https://coding.dashscope.aliyuncs.com/v1
+    api_key_ref: keychain://ali-bailian-key
+    
+  # Cursor 兼容 - 智谱
+  - id: ali-bailian-cursor-glm
+    name: 🔮 百炼 - Cursor (智谱)
+    provider: openai
+    model: glm-5
+    endpoint: https://coding.dashscope.aliyuncs.com/v1
+    api_key_ref: keychain://ali-bailian-key

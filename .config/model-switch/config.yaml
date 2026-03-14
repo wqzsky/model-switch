@@ -1,0 +1,9 @@
+active_profile: ali-bailian-claude-coder
+
+profiles:
+  - id: ali-bailian-claude-coder
+    name: 🔮 百炼 - Claude 兼容 (编程)
+    provider: anthropic
+    model: qwen3-coder-plus
+    endpoint: https://coding.dashscope.aliyuncs.com/apps/anthropic
+    api_key_ref: keychain://ali-bailian-key

@@ -6,6 +6,23 @@
 
 ---
 
+## 📋 Coding Plan 套餐模型
+
+你的套餐支持以下模型：
+
+| 品牌 | 模型 | 能力 | 推荐场景 |
+|------|------|------|----------|
+| **千问** | `qwen3.5-plus` | 全能 | 日常开发 |
+| | `qwen3-max-2026-01-23` | 最强 | 复杂任务 |
+| | `qwen3-coder-next` | 编程 | 代码生成 |
+| | `qwen3-coder-plus` | 编程 | 代码优化 |
+| **智谱** | `glm-5` | 全能 | 日常开发 |
+| | `glm-4.7` | 全能 | 平衡 |
+| **Kimi** | `kimi-k2.5` | 长文本 | 文档分析 |
+| **MiniMax** | `MiniMax-M2.5` | 全能 | 日常开发 |
+
+---
+
 ## 📋 配置说明
 
 ### 双协议端点
@@ -19,18 +36,18 @@
 
 ## 🚀 在 Model Switch 中配置
 
-### 方案 1: 双配置（推荐）
+### 方案 1: 多配置（推荐）
 
-创建两个配置，按需切换：
+创建多个配置，按需切换：
 
-#### 配置 1: Claude 兼容模式
+#### 配置 1: Claude 兼容 - 千问编程
 
 ```json
 {
-  "id": "ali-bailian-claude",
-  "name": "🔮 阿里云百炼 - Claude",
+  "id": "ali-bailian-claude-coder",
+  "name": "🔮 百炼 - Claude 兼容 (编程)",
   "provider": "anthropic",
-  "model": "qwen-max",
+  "model": "qwen3-coder-plus",
   "endpoint": "https://coding.dashscope.aliyuncs.com/apps/anthropic",
   "api_key_ref": "keychain://ali-bailian-key"
 }
@@ -38,17 +55,35 @@
 
 **使用场景：**
 - ✅ Claude Code CLI
-- ✅ Claude Desktop 应用
-- ✅ 任何 Anthropic 兼容工具
+- ✅ 代码生成/优化
+- ✅ Anthropic 兼容工具
 
-#### 配置 2: Cursor 兼容模式
+#### 配置 2: Claude 兼容 - 千问全能
 
 ```json
 {
-  "id": "ali-bailian-cursor",
-  "name": "🔮 阿里云百炼 - Cursor",
+  "id": "ali-bailian-claude-plus",
+  "name": "🔮 百炼 - Claude 兼容 (全能)",
+  "provider": "anthropic",
+  "model": "qwen3.5-plus",
+  "endpoint": "https://coding.dashscope.aliyuncs.com/apps/anthropic",
+  "api_key_ref": "keychain://ali-bailian-key"
+}
+```
+
+**使用场景：**
+- ✅ Claude Code CLI
+- ✅ 日常开发
+- ✅ 复杂任务
+
+#### 配置 3: Cursor 兼容 - 千问编程
+
+```json
+{
+  "id": "ali-bailian-cursor-coder",
+  "name": "🔮 百炼 - Cursor (编程)",
   "provider": "openai",
-  "model": "qwen-max",
+  "model": "qwen3-coder-plus",
   "endpoint": "https://coding.dashscope.aliyuncs.com/v1",
   "api_key_ref": "keychain://ali-bailian-key"
 }
@@ -56,8 +91,26 @@
 
 **使用场景：**
 - ✅ Cursor IDE
-- ✅ VSCode + Continue 插件
-- ✅ 任何 OpenAI 兼容工具
+- ✅ 代码生成
+- ✅ OpenAI 兼容工具
+
+#### 配置 4: Cursor 兼容 - Kimi
+
+```json
+{
+  "id": "ali-bailian-cursor-kimi",
+  "name": "🔮 百炼 - Cursor (Kimi)",
+  "provider": "openai",
+  "model": "kimi-k2.5",
+  "endpoint": "https://coding.dashscope.aliyuncs.com/v1",
+  "api_key_ref": "keychain://ali-bailian-key"
+}
+```
+
+**使用场景：**
+- ✅ Cursor IDE
+- ✅ 长文档分析
+- ✅ 视觉理解
 
 ---
 

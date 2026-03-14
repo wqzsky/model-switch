@@ -163,10 +163,10 @@ ollama pull qwen2.5-coder:7b
   "version": "1.0",
   "profiles": [
     {
-      "id": "ali-bailian-claude",
-      "name": "🔮 阿里云百炼 - Claude 兼容",
+      "id": "ali-bailian-claude-coder",
+      "name": "🔮 百炼 - Claude 兼容 (编程)",
       "provider": "anthropic",
-      "model": "qwen-max",
+      "model": "qwen3-coder-plus",
       "endpoint": "https://coding.dashscope.aliyuncs.com/apps/anthropic",
       "api_key_ref": "keychain://ali-bailian-key",
       "metadata": {
@@ -175,10 +175,22 @@ ollama pull qwen2.5-coder:7b
       }
     },
     {
-      "id": "ali-bailian-cursor",
-      "name": "🔮 阿里云百炼 - Cursor 兼容",
+      "id": "ali-bailian-claude-plus",
+      "name": "🔮 百炼 - Claude 兼容 (全能)",
+      "provider": "anthropic",
+      "model": "qwen3.5-plus",
+      "endpoint": "https://coding.dashscope.aliyuncs.com/apps/anthropic",
+      "api_key_ref": "keychain://ali-bailian-key",
+      "metadata": {
+        "compatible_with": ["claude", "cursor"],
+        "protocol": "anthropic"
+      }
+    },
+    {
+      "id": "ali-bailian-cursor-coder",
+      "name": "🔮 百炼 - Cursor (编程)",
       "provider": "openai",
-      "model": "qwen-max",
+      "model": "qwen3-coder-plus",
       "endpoint": "https://coding.dashscope.aliyuncs.com/v1",
       "api_key_ref": "keychain://ali-bailian-key",
       "metadata": {
@@ -187,26 +199,28 @@ ollama pull qwen2.5-coder:7b
       }
     },
     {
-      "id": "claude-official",
-      "name": "🤖 Claude - 官方",
-      "provider": "anthropic",
-      "model": "claude-sonnet-4-5-20250929",
-      "api_key_ref": "keychain://anthropic-key"
+      "id": "ali-bailian-cursor-kimi",
+      "name": "🔮 百炼 - Cursor (Kimi)",
+      "provider": "openai",
+      "model": "kimi-k2.5",
+      "endpoint": "https://coding.dashscope.aliyuncs.com/v1",
+      "api_key_ref": "keychain://ali-bailian-key",
+      "metadata": {
+        "compatible_with": ["cursor"],
+        "protocol": "openai"
+      }
     },
     {
-      "id": "minimax-main",
-      "name": "🤖 Minimax",
-      "provider": "custom",
-      "model": "abab6.5-chat",
-      "endpoint": "https://api.minimax.chat/v1",
-      "api_key_ref": "keychain://minimax-key"
-    },
-    {
-      "id": "ollama-local",
-      "name": "🏠 本地 - Ollama",
-      "provider": "ollama",
-      "model": "qwen2.5-coder:7b",
-      "endpoint": "http://localhost:11434"
+      "id": "ali-bailian-cursor-glm",
+      "name": "🔮 百炼 - Cursor (智谱)",
+      "provider": "openai",
+      "model": "glm-5",
+      "endpoint": "https://coding.dashscope.aliyuncs.com/v1",
+      "api_key_ref": "keychain://ali-bailian-key",
+      "metadata": {
+        "compatible_with": ["cursor"],
+        "protocol": "openai"
+      }
     }
   ]
 }
