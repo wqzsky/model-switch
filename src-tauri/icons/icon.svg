@@ -1,17 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- 背景 - 使用透明 -->
-  <rect width="512" height="512" fill="none"/>
+  <!-- 背景 -->
+  <rect width="512" height="512" rx="120" fill="#1E1E1E"/>
   
-  <!-- 圆角矩形背景 -->
-  <rect x="20" y="20" width="472" height="472" rx="100" fill="#1a1a2e"/>
+  <!-- 渐变装饰 -->
+  <defs>
+    <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#007ACC"/>
+      <stop offset="100%" style="stop-color:#4EC9B0"/>
+    </linearGradient>
+  </defs>
   
-  <!-- 左圆圈 - Claude 橙色 -->
-  <circle cx="192" cy="256" r="120" fill="#d6a975"/>
+  <!-- 中心图标 - 切换符号 -->
+  <g transform="translate(256, 256)">
+    <!-- 左箭头 -->
+    <path d="M -60,-40 L -100,0 L -60,40 L -60,20 L 20,20 L 20,-20 L -60,-20 Z" fill="url(#gradient1)"/>
+    <!-- 右箭头 -->
+    <path d="M 60,40 L 100,0 L 60,-40 L 60,-20 L -20,-20 L -20,20 L 60,20 Z" fill="url(#gradient1)"/>
+  </g>
   
-  <!-- 右圆圈 - Cursor 蓝色 -->
-  <circle cx="320" cy="256" r="120" fill="#00d9ff"/>
-  
-  <!-- 文字 -->
-  <text x="192" y="280" font-size="120" text-anchor="middle" fill="#1a1a2e" font-weight="bold">C</text>
-  <text x="320" y="280" font-size="120" text-anchor="middle" fill="#1a1a2e" font-weight="bold">C</text>
+  <!-- 装饰圆环 -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="url(#gradient1)" stroke-width="2" opacity="0.3"/>
 </svg>
