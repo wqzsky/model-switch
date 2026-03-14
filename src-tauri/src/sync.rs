@@ -153,10 +153,20 @@ fn resolve_api_key(profile: &Profile, warnings: &mut Vec<String>) -> Option<Stri
 }
 
 fn sync_claude_code(profile: &Profile, warnings: &mut Vec<String>) -> Result<(), String> {
-    if profile.provider != "anthropic" {
-        warnings.push("当前配置不是 AnthropIc provider，Claude Code 只同步 shell/launchctl 环境，不改 ~/.claude/settings.json。".to_string());
+    // 规范化 provider 名称（去除空格，转小写）
+    let provider = profile.provider.trim().to_lowercase();
+    
+    eprintln!("🔍 同步 Claude Code: provider='{}', normalized='{}'", profile.provider, provider);
+    
+    if provider != "anthropic" {
+        warnings.push(format!(
+            "当前配置不是 Anthropic provider (当前：'{}'，期望：'anthropic')，Claude Code 只同步 shell/launchctl 环境，不改 ~/.claude/settings.json。",
+            profile.provider
+        ));
         return Ok(());
     }
+    
+    eprintln!("✅ Provider 匹配成功，开始同步 Claude Code 配置...");
 
     let Some(home_dir) = dirs::home_dir() else {
         warnings.push("无法确定用户主目录，已跳过 Claude Code settings 同步。".to_string());
