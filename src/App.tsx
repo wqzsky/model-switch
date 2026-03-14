@@ -178,8 +178,8 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>🔄 Model Switch</h1>
-        <p className="subtitle">AI Model Configuration Manager</p>
+        <h1>Model Switch</h1>
+        <p className="subtitle">Model Configuration Manager</p>
       </header>
 
       <main className="app-main">

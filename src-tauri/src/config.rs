@@ -4,9 +4,15 @@ use std::fs;
 use std::path::PathBuf;
 
 pub fn get_config_dir() -> PathBuf {
+    // 优先使用 ~/.config/model-switch/
     dirs::config_dir()
-        .unwrap_or_else(|| PathBuf::from("."))
-        .join("model-switch")
+        .map(|p| p.join("model-switch"))
+        .unwrap_or_else(|| {
+            // Fallback: 使用用户主目录
+            dirs::home_dir()
+                .map(|p| p.join(".config").join("model-switch"))
+                .unwrap_or_else(|| PathBuf::from("./model-switch"))
+        })
 }
 
 pub fn get_config_path() -> PathBuf {
