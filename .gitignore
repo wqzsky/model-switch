@@ -34,3 +34,6 @@ Cargo.lock
 
 # Config
 ~/.config/model-switch/
+.config/
+*.env
+.env.local
