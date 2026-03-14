@@ -11,11 +11,13 @@ pub fn open_claude_code() -> Result<String, String> {
             create window with default profile
             select first window
             tell current session of current window
-                write text "echo '=== Model Switch ==='"
-                write text "source '{}'"
-                write text "echo 'Model: $ANTHROPIC_MODEL'"
-                write text "echo 'URL: $ANTHROPIC_BASE_URL'"
-                write text "claude --print"
+                write text ". '{}'"
+                delay 0.5
+                write text "echo '=== Model Switch 配置 ==='"
+                write text "echo \"Model: $ANTHROPIC_MODEL\""
+                write text "echo \"URL: $ANTHROPIC_BASE_URL\""
+                delay 0.5
+                write text "claude"
             end tell
         end tell"#,
         env_file.display()
