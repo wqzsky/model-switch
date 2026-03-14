@@ -11,6 +11,16 @@
   --text-muted: #666666;
   --accent: #007ACC;
   --success: #4EC9B0;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
 }
 
 /* Light Theme */
