@@ -77,12 +77,12 @@ function App() {
 
   function getProviderName(provider: string): string {
     const names: Record<string, string> = {
-      anthropic: '🦙 Anthropic (Claude)',
-      openai: '🔵 百炼 Coding Plan',
-      google: '🟢 Google (Gemini)',
-      openrouter: '🌐 OpenRouter',
-      ollama: '🏠 Ollama (本地)',
-      custom: '⚙️ 自定义',
+      anthropic: 'Claude',
+      openai: '百炼 Coding Plan',
+      google: 'Google (Gemini)',
+      openrouter: 'OpenRouter',
+      ollama: 'Ollama (本地)',
+      custom: '自定义',
     };
     return names[provider] || provider;
   }
@@ -253,7 +253,17 @@ function App() {
                         <div className="profile-card-body" onClick={() => switchProfile(profile.id)}>
                           <div className="profile-header">
                             <h3>{profile.name}</h3>
-                            <span className="provider-badge">{profile.provider}</span>
+                            <span className={`provider-badge provider-${profile.provider}`}>
+                              {profile.provider === 'anthropic' && (
+                                <img src="https://claude.ai/favicon.ico" alt="Claude" className="provider-icon" />
+                              )}
+                              {profile.provider === 'openai' && profile.endpoint?.includes('coding') && (
+                                <img src="https://cursor.sh/favicon.ico" alt="Cursor" className="provider-icon" />
+                              )}
+                              {!profile.provider.match(/^(anthropic|openai)$/) && (
+                                <span>{getProviderName(profile.provider)}</span>
+                              )}
+                            </span>
                           </div>
                           <div className="profile-details">
                             <p className="model-name">{profile.model}</p>
