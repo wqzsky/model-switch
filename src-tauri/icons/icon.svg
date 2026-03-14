@@ -1,23 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <!-- 渐变 -->
     <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" style="stop-color:#007ACC"/>
       <stop offset="100%" style="stop-color:#4EC9B0"/>
     </linearGradient>
   </defs>
   
-  <!-- 背景 - 使用圆角矩形完全填充 -->
-  <rect x="0" y="0" width="512" height="512" rx="120" ry="120" fill="#1E1E1E"/>
+  <!-- 背景：完全填充的圆角矩形 -->
+  <rect width="512" height="512" fill="#1E1E1E"/>
   
-  <!-- 中心图标 - 切换符号 -->
-  <g transform="translate(256, 256)">
-    <!-- 左箭头 -->
-    <path d="M -60,-40 L -100,0 L -60,40 L -60,20 L 20,20 L 20,-20 L -60,-20 Z" fill="url(#gradient1)"/>
-    <!-- 右箭头 -->
-    <path d="M 60,40 L 100,0 L 60,-40 L 60,-20 L -20,-20 L -20,20 L 60,20 Z" fill="url(#gradient1)"/>
+  <!-- 圆角遮罩 -->
+  <clipPath id="rounded">
+    <rect width="512" height="512" rx="120" ry="120"/>
+  </clipPath>
+  
+  <!-- 内容组：应用圆角遮罩 -->
+  <g clip-path="url(#rounded)">
+    <!-- 中心图标 -->
+    <g transform="translate(256, 256)">
+      <path d="M -60,-40 L -100,0 L -60,40 L -60,20 L 20,20 L 20,-20 L -60,-20 Z" fill="url(#gradient1)"/>
+      <path d="M 60,40 L 100,0 L 60,-40 L 60,-20 L -20,-20 L -20,20 L 60,20 Z" fill="url(#gradient1)"/>
+    </g>
+    <!-- 装饰圆环 -->
+    <circle cx="256" cy="256" r="180" fill="none" stroke="url(#gradient1)" stroke-width="2" opacity="0.3"/>
   </g>
-  
-  <!-- 装饰圆环 -->
-  <circle cx="256" cy="256" r="180" fill="none" stroke="url(#gradient1)" stroke-width="2" opacity="0.3"/>
 </svg>
