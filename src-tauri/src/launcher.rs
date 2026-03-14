@@ -4,12 +4,23 @@ use std::process::Command;
 pub fn open_claude_code() -> Result<String, String> {
     let env_file = get_env_file_path()?;
 
-    // 使用交互式 shell 并加载环境变量
-    Command::new("zsh")
-        .args([
-            "-i", "-c", 
-            &format!("source '{}' && claude", env_file.display())
-        ])
+    // 使用 AppleScript 打开 iTerm2 并执行命令
+    let script = format!(
+        r#"tell application "iTerm"
+            activate
+            create window with default profile
+            select first window
+            tell current session of current window
+                write text "source '{}'"
+                write text "claude"
+            end tell
+        end tell"#,
+        env_file.display()
+    );
+
+    Command::new("osascript")
+        .arg("-e")
+        .arg(&script)
         .spawn()
         .map_err(|e| format!("Failed to start Claude Code: {}", e))?;
 
