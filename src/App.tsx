@@ -37,6 +37,8 @@ function App() {
   const [warningMessage, setWarningMessage] = useState<string | null>(null);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [fontSize, setFontSize] = useState<"small" | "medium" | "large">("medium");
+  const [showClaude, setShowClaude] = useState(true);
+  const [showOpenClaw, setShowOpenClaw] = useState(true);
 
   useEffect(() => {
     loadConfig();
@@ -46,13 +48,19 @@ function App() {
   function loadSettings() {
     const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
     const savedFontSize = localStorage.getItem("fontSize") as "small" | "medium" | "large" | null;
+    const savedShowClaude = localStorage.getItem("showClaude");
+    const savedShowOpenClaw = localStorage.getItem("showOpenClaw");
     if (savedTheme) setTheme(savedTheme);
     if (savedFontSize) setFontSize(savedFontSize);
+    if (savedShowClaude !== null) setShowClaude(savedShowClaude === "true");
+    if (savedShowOpenClaw !== null) setShowOpenClaw(savedShowOpenClaw === "true");
   }
 
   function saveSettings() {
     localStorage.setItem("theme", theme);
     localStorage.setItem("fontSize", fontSize);
+    localStorage.setItem("showClaude", showClaude.toString());
+    localStorage.setItem("showOpenClaw", showOpenClaw.toString());
     document.documentElement.className = theme;
     document.documentElement.style.fontSize = fontSize === "small" ? "12px" : fontSize === "large" ? "16px" : "14px";
   }
@@ -153,20 +161,24 @@ function App() {
         <section className="profile-section">
           <div className="toolbar">
             <div className="toolbar-left">
-              <button 
-                className="btn btn-sm"
-                onClick={handleOpenClaudeCode}
-                title="启动 Claude Code (使用当前配置)"
-              >
-                Claude
-              </button>
-              <button 
-                className="btn btn-sm"
-                onClick={handleOpenOpenClaw}
-                title="打开 OpenClaw (使用当前配置)"
-              >
-                OpenClaw
-              </button>
+              {showClaude && (
+                <button 
+                  className="btn btn-sm"
+                  onClick={handleOpenClaudeCode}
+                  title="启动 Claude Code (使用当前配置)"
+                >
+                  Claude
+                </button>
+              )}
+              {showOpenClaw && (
+                <button 
+                  className="btn btn-sm"
+                  onClick={handleOpenOpenClaw}
+                  title="打开 OpenClaw (使用当前配置)"
+                >
+                  OpenClaw
+                </button>
+              )}
             </div>
             <div className="toolbar-right">
               <button 
@@ -338,28 +350,80 @@ function App() {
 
       {showSettings && (
         <div className="modal-overlay" onClick={() => setShowSettings(false)}>
-          <div className="modal-content modal-sm" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h2>界面设置</h2>
+              <h2>⚙️ 设置</h2>
               <button className="close-btn" onClick={() => setShowSettings(false)}>×</button>
             </div>
             
             <div className="config-form">
-              <div className="form-group">
-                <label>主题</label>
-                <select value={theme} onChange={(e) => setTheme(e.target.value as "dark" | "light")}>
-                  <option value="dark">深色</option>
-                  <option value="light">浅色</option>
-                </select>
+              <div className="settings-section">
+                <h3>界面显示</h3>
+                <div className="form-group">
+                  <label className="checkbox-label">
+                    <input 
+                      type="checkbox" 
+                      checked={showClaude} 
+                      onChange={(e) => setShowClaude(e.target.checked)}
+                    />
+                    <span>显示 Claude 按钮</span>
+                  </label>
+                </div>
+                <div className="form-group">
+                  <label className="checkbox-label">
+                    <input 
+                      type="checkbox" 
+                      checked={showOpenClaw} 
+                      onChange={(e) => setShowOpenClaw(e.target.checked)}
+                    />
+                    <span>显示 OpenClaw 按钮</span>
+                  </label>
+                </div>
               </div>
               
-              <div className="form-group">
-                <label>字体大小</label>
-                <select value={fontSize} onChange={(e) => setFontSize(e.target.value as "small" | "medium" | "large")}>
-                  <option value="small">小</option>
-                  <option value="medium">中</option>
-                  <option value="large">大</option>
-                </select>
+              <div className="settings-section">
+                <h3>外观</h3>
+                <div className="form-group">
+                  <label>主题</label>
+                  <div className="theme-selector">
+                    <button 
+                      className={`theme-btn ${theme === "dark" ? "active" : ""}`}
+                      onClick={() => setTheme("dark")}
+                    >
+                      🌙 深色
+                    </button>
+                    <button 
+                      className={`theme-btn ${theme === "light" ? "active" : ""}`}
+                      onClick={() => setTheme("light")}
+                    >
+                      ☀️ 浅色
+                    </button>
+                  </div>
+                </div>
+                
+                <div className="form-group">
+                  <label>字体大小</label>
+                  <div className="font-size-selector">
+                    <button 
+                      className={`size-btn ${fontSize === "small" ? "active" : ""}`}
+                      onClick={() => setFontSize("small")}
+                    >
+                      小
+                    </button>
+                    <button 
+                      className={`size-btn ${fontSize === "medium" ? "active" : ""}`}
+                      onClick={() => setFontSize("medium")}
+                    >
+                      中
+                    </button>
+                    <button 
+                      className={`size-btn ${fontSize === "large" ? "active" : ""}`}
+                      onClick={() => setFontSize("large")}
+                    >
+                      大
+                    </button>
+                  </div>
+                </div>
               </div>
               
               <div className="form-actions">
