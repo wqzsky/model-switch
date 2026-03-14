@@ -4,8 +4,12 @@ use std::process::Command;
 pub fn open_claude_code() -> Result<String, String> {
     let env_file = get_env_file_path()?;
 
+    // 使用交互式 shell 并加载环境变量
     Command::new("zsh")
-        .args(["-c", &format!("source '{}' && exec claude", env_file.display())])
+        .args([
+            "-i", "-c", 
+            &format!("source '{}' && claude", env_file.display())
+        ])
         .spawn()
         .map_err(|e| format!("Failed to start Claude Code: {}", e))?;
 
