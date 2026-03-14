@@ -211,10 +211,22 @@ ollama pull qwen2.5-coder:7b
       }
     },
     {
-      "id": "ali-bailian-cursor-glm",
-      "name": "🔮 百炼 - Cursor (智谱)",
+      "id": "ali-bailian-cursor-glm5",
+      "name": "🔮 百炼 - Cursor (智谱 GLM-5)",
       "provider": "openai",
       "model": "glm-5",
+      "endpoint": "https://coding.dashscope.aliyuncs.com/v1",
+      "api_key_ref": "keychain://ali-bailian-key",
+      "metadata": {
+        "compatible_with": ["cursor"],
+        "protocol": "openai"
+      }
+    },
+    {
+      "id": "ali-bailian-cursor-glm4",
+      "name": "🔮 百炼 - Cursor (智谱 GLM-4)",
+      "provider": "openai",
+      "model": "glm-4-7",
       "endpoint": "https://coding.dashscope.aliyuncs.com/v1",
       "api_key_ref": "keychain://ali-bailian-key",
       "metadata": {

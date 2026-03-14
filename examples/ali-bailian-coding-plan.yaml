@@ -29,14 +29,22 @@ profiles:
   - id: ali-bailian-cursor-kimi
     name: 🔮 百炼 - Cursor (Kimi)
     provider: openai
-    model: kimi-k2.5
+    model: kimi-k2-5
     endpoint: https://coding.dashscope.aliyuncs.com/v1
     api_key_ref: keychain://ali-bailian-key
     
-  # Cursor 兼容 - 智谱
-  - id: ali-bailian-cursor-glm
-    name: 🔮 百炼 - Cursor (智谱)
+  # Cursor 兼容 - 智谱 GLM-5
+  - id: ali-bailian-cursor-glm5
+    name: 🔮 百炼 - Cursor (智谱 GLM-5)
     provider: openai
     model: glm-5
+    endpoint: https://coding.dashscope.aliyuncs.com/v1
+    api_key_ref: keychain://ali-bailian-key
+    
+  # Cursor 兼容 - 智谱 GLM-4
+  - id: ali-bailian-cursor-glm4
+    name: 🔮 百炼 - Cursor (智谱 GLM-4)
+    provider: openai
+    model: glm-4-7
     endpoint: https://coding.dashscope.aliyuncs.com/v1
     api_key_ref: keychain://ali-bailian-key

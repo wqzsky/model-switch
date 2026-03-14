@@ -101,7 +101,7 @@
   "id": "ali-bailian-cursor-kimi",
   "name": "🔮 百炼 - Cursor (Kimi)",
   "provider": "openai",
-  "model": "kimi-k2.5",
+  "model": "kimi-k2-5",
   "endpoint": "https://coding.dashscope.aliyuncs.com/v1",
   "api_key_ref": "keychain://ali-bailian-key"
 }
@@ -111,6 +111,8 @@
 - ✅ Cursor IDE
 - ✅ 长文档分析
 - ✅ 视觉理解
+
+**注意:** Cursor 中模型名称使用 `kimi-k2-5` (横杠代替点号)
 
 ---
 
