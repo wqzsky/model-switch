@@ -88,14 +88,6 @@ function App() {
     }
   }
 
-  async function handleOpenCursor() {
-    try {
-      await invoke("open_cursor");
-    } catch (error) {
-      setWarningMessage("启动 Cursor 失败：" + error);
-    }
-  }
-
   async function handleOpenOpenClaw() {
     try {
       await invoke("open_claude_desktop");
@@ -139,13 +131,6 @@ function App() {
                 title="启动 Claude Code (使用当前配置)"
               >
                 Claude
-              </button>
-              <button 
-                className="btn btn-sm"
-                onClick={handleOpenCursor}
-                title="打开 Cursor (使用当前配置)"
-              >
-                Cursor
               </button>
               <button 
                 className="btn btn-sm"
