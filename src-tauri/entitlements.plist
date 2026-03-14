@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" 
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Keychain 访问权限 -->
+  <key>keychain-access-groups</key>
+  <array>
+    <string>$(appIdentifierPrefix)com.yourname.model-switch</string>
+  </array>
+  
+  <!-- 文件系统访问 -->
+  <key>com.apple.security.files.user-selected.read-write</key>
+  <true/>
+  
+  <!-- 网络访问 -->
+  <key>com.apple.security.network.client</key>
+  <true/>
+</dict>
+</plist>

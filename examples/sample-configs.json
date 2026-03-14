@@ -1,0 +1,217 @@
+# 示例配置
+
+## Claude (Anthropic)
+
+### API Key 方式
+
+```json
+{
+  "version": "1.0",
+  "profiles": [
+    {
+      "id": "claude-work",
+      "name": "工作 - Claude",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "api_key_ref": "keychain://anthropic-work-key"
+    },
+    {
+      "id": "claude-personal",
+      "name": "个人 - Claude",
+      "provider": "anthropic",
+      "model": "claude-3-5-sonnet-20241022",
+      "api_key_ref": "keychain://anthropic-personal-key"
+    }
+  ]
+}
+```
+
+**获取 API Key:**
+1. 访问 https://console.anthropic.com
+2. 登录账号
+3. 进入 API Keys 页面
+4. 创建新 Key
+5. 在 Model Switch 中添加配置后，将 Key 保存到 Keychain
+
+---
+
+## Ollama (本地模型)
+
+```json
+{
+  "version": "1.0",
+  "profiles": [
+    {
+      "id": "ollama-local",
+      "name": "本地 - Ollama",
+      "provider": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "endpoint": "http://localhost:11434"
+    },
+    {
+      "id": "ollama-coder",
+      "name": "编程 - Ollama",
+      "provider": "ollama",
+      "model": "deepseek-coder:6.7b",
+      "endpoint": "http://localhost:11434"
+    }
+  ]
+}
+```
+
+**安装 Ollama:**
+```bash
+# macOS
+brew install ollama
+
+# 启动服务
+ollama serve
+
+# 下载模型
+ollama pull qwen2.5-coder:7b
+```
+
+---
+
+## Google Gemini
+
+```json
+{
+  "version": "1.0",
+  "profiles": [
+    {
+      "id": "gemini-free",
+      "name": "免费 - Gemini",
+      "provider": "google",
+      "model": "gemini-2.0-flash"
+    },
+    {
+      "id": "gemini-advanced",
+      "name": "高级 - Gemini",
+      "provider": "google",
+      "model": "gemini-2.5-pro"
+    }
+  ]
+}
+```
+
+**注意:** Gemini 需要 OAuth 认证，首次使用会打开浏览器登录。
+
+---
+
+## OpenRouter (300+ 模型)
+
+```json
+{
+  "version": "1.0",
+  "profiles": [
+    {
+      "id": "openrouter-main",
+      "name": "OpenRouter - 主力",
+      "provider": "openrouter",
+      "model": "anthropic/claude-3.5-sonnet",
+      "api_key_ref": "keychain://openrouter-key"
+    },
+    {
+      "id": "openrouter-cheap",
+      "name": "OpenRouter - 便宜模型",
+      "provider": "openrouter",
+      "model": "meta-llama/llama-3-70b-instruct",
+      "api_key_ref": "keychain://openrouter-key"
+    }
+  ]
+}
+```
+
+**获取 API Key:**
+1. 访问 https://openrouter.ai
+2. 注册/登录
+3. 进入 Keys 页面
+4. 创建新 Key
+
+---
+
+## 自定义 API (兼容 Anthropic 格式)
+
+```json
+{
+  "version": "1.0",
+  "profiles": [
+    {
+      "id": "custom-api",
+      "name": "自定义 API",
+      "provider": "custom",
+      "model": "your-model-name",
+      "endpoint": "https://your-api.com/v1",
+      "api_key_ref": "keychain://custom-api-key"
+    }
+  ]
+}
+```
+
+**支持的 API 格式:**
+- Anthropic 兼容 API
+- OpenAI 兼容 API
+- 自定义 JSON API
+
+---
+
+## 混合配置示例
+
+```json
+{
+  "version": "1.0",
+  "profiles": [
+    {
+      "id": "claude-work",
+      "name": "🏢 工作 - Claude",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-20250929",
+      "api_key_ref": "keychain://anthropic-work"
+    },
+    {
+      "id": "gemini-fast",
+      "name": "⚡ 快速 - Gemini",
+      "provider": "google",
+      "model": "gemini-2.0-flash"
+    },
+    {
+      "id": "ollama-local",
+      "name": "🏠 本地 - Ollama",
+      "provider": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "endpoint": "http://localhost:11434"
+    },
+    {
+      "id": "openrouter-backup",
+      "name": "🔄 备用 - OpenRouter",
+      "provider": "openrouter",
+      "model": "meta-llama/llama-3-70b-instruct",
+      "api_key_ref": "keychain://openrouter"
+    }
+  ]
+}
+```
+
+---
+
+## 使用建议
+
+### 工作场景
+- **主力:** Claude Pro (最强大)
+- **快速查询:** Gemini Flash (最快)
+- **代码:** Ollama 本地模型 (隐私好)
+
+### 个人场景
+- **日常:** Gemini 免费版
+- **创作:** Claude
+- **学习:** Ollama 本地
+
+### 成本优化
+- 优先使用免费额度
+- 本地模型处理简单任务
+- 付费模型用于重要任务
+
+---
+
+将以上 JSON 保存为 `.json` 文件，然后通过 Model Switch 的导入功能加载。
