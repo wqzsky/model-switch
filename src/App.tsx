@@ -32,12 +32,30 @@ function App() {
   const [editingProfile, setEditingProfile] = useState<Profile | null>(null);
   const [deletingProfile, setDeletingProfile] = useState<Profile | null>(null);
   const [showImportExport, setShowImportExport] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [warningMessage, setWarningMessage] = useState<string | null>(null);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [fontSize, setFontSize] = useState<"small" | "medium" | "large">("medium");
 
   useEffect(() => {
     loadConfig();
+    loadSettings();
   }, []);
+
+  function loadSettings() {
+    const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
+    const savedFontSize = localStorage.getItem("fontSize") as "small" | "medium" | "large" | null;
+    if (savedTheme) setTheme(savedTheme);
+    if (savedFontSize) setFontSize(savedFontSize);
+  }
+
+  function saveSettings() {
+    localStorage.setItem("theme", theme);
+    localStorage.setItem("fontSize", fontSize);
+    document.documentElement.className = theme;
+    document.documentElement.style.fontSize = fontSize === "small" ? "12px" : fontSize === "large" ? "16px" : "14px";
+  }
 
   async function loadConfig() {
     try {
@@ -151,6 +169,13 @@ function App() {
               </button>
             </div>
             <div className="toolbar-right">
+              <button 
+                className="btn btn-sm btn-ghost"
+                onClick={() => setShowSettings(true)}
+                title="界面设置"
+              >
+                ⚙️ 设置
+              </button>
               <button 
                 className="btn btn-sm btn-ghost"
                 onClick={() => setShowEditor(true)}
@@ -309,6 +334,41 @@ function App() {
           }}
           onClose={() => setShowImportExport(false)}
         />
+      )}
+
+      {showSettings && (
+        <div className="modal-overlay" onClick={() => setShowSettings(false)}>
+          <div className="modal-content modal-sm" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>界面设置</h2>
+              <button className="close-btn" onClick={() => setShowSettings(false)}>×</button>
+            </div>
+            
+            <div className="config-form">
+              <div className="form-group">
+                <label>主题</label>
+                <select value={theme} onChange={(e) => setTheme(e.target.value as "dark" | "light")}>
+                  <option value="dark">深色</option>
+                  <option value="light">浅色</option>
+                </select>
+              </div>
+              
+              <div className="form-group">
+                <label>字体大小</label>
+                <select value={fontSize} onChange={(e) => setFontSize(e.target.value as "small" | "medium" | "large")}>
+                  <option value="small">小</option>
+                  <option value="medium">中</option>
+                  <option value="large">大</option>
+                </select>
+              </div>
+              
+              <div className="form-actions">
+                <button className="btn" onClick={() => setShowSettings(false)}>取消</button>
+                <button className="btn btn-primary" onClick={() => { saveSettings(); setShowSettings(false); }}>保存</button>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

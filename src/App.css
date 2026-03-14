@@ -1,7 +1,8 @@
 /* Model Switch - Minimalist UI */
-/* Simplified layout, removed header */
+/* Simplified layout with theme support */
 
 :root {
+  /* Dark Theme (Default) */
   --bg-primary: #1E1E1E;
   --bg-secondary: #252526;
   --bg-tertiary: #2D2D30;
@@ -10,13 +11,19 @@
   --text-muted: #666666;
   --accent: #007ACC;
   --success: #4EC9B0;
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
 }
+
+/* Light Theme */
+html.light {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F3F3F3;
+  --bg-tertiary: #E8E8E8;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
