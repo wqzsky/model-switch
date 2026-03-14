@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { ConfigEditor } from "./components/ConfigEditor";
 import { ImportExport } from "./components/ImportExport";
-import "./App.minimal.css";
+import "./App.css";
 
 interface Profile {
   id: string;
@@ -80,6 +80,30 @@ function App() {
     }
   }
 
+  async function handleOpenClaudeCode() {
+    try {
+      await invoke("open_claude_code");
+    } catch (error) {
+      setWarningMessage("启动 Claude Code 失败：" + error);
+    }
+  }
+
+  async function handleOpenCursor() {
+    try {
+      await invoke("open_cursor");
+    } catch (error) {
+      setWarningMessage("启动 Cursor 失败：" + error);
+    }
+  }
+
+  async function handleOpenOpenClaw() {
+    try {
+      await invoke("open_claude_desktop");
+    } catch (error) {
+      setWarningMessage("启动 OpenClaw 失败：" + error);
+    }
+  }
+
   function startEdit(profile: Profile) {
     setEditingProfile(profile);
     setShowEditor(true);
@@ -108,18 +132,43 @@ function App() {
       <main className="app-main">
         <section className="profile-section">
           <div className="toolbar">
-            <button 
-              className="btn btn-sm"
-              onClick={() => setShowEditor(true)}
-            >
-              + 新建
-            </button>
-            <button 
-              className="btn btn-sm btn-ghost"
-              onClick={() => setShowImportExport(true)}
-            >
-              导入/导出
-            </button>
+            <div className="toolbar-left">
+              <button 
+                className="btn btn-sm"
+                onClick={handleOpenClaudeCode}
+                title="启动 Claude Code (使用当前配置)"
+              >
+                Claude
+              </button>
+              <button 
+                className="btn btn-sm"
+                onClick={handleOpenCursor}
+                title="打开 Cursor (使用当前配置)"
+              >
+                Cursor
+              </button>
+              <button 
+                className="btn btn-sm"
+                onClick={handleOpenOpenClaw}
+                title="打开 OpenClaw (使用当前配置)"
+              >
+                OpenClaw
+              </button>
+            </div>
+            <div className="toolbar-right">
+              <button 
+                className="btn btn-sm btn-ghost"
+                onClick={() => setShowEditor(true)}
+              >
+                + 新建
+              </button>
+              <button 
+                className="btn btn-sm btn-ghost"
+                onClick={() => setShowImportExport(true)}
+              >
+                导入/导出
+              </button>
+            </div>
           </div>
 
           {statusMessage && <div className="success-message">{statusMessage}</div>}

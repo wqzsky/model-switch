@@ -40,8 +40,22 @@ body {
 /* Toolbar - Simplified */
 .toolbar {
   display: flex;
-  gap: var(--spacing-sm);
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
   margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.toolbar-left {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.toolbar-right {
+  display: flex;
+  gap: var(--spacing-sm);
 }
 
 .btn {
