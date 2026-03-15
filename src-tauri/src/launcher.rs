@@ -20,7 +20,7 @@ pub fn open_claude_code() -> Result<String, String> {
                 write text "claude"
             end tell
         end tell"#,
-        env_file.display()
+        escape_path_for_applescript(&env_file)
     );
 
     Command::new("osascript")
@@ -33,13 +33,23 @@ pub fn open_claude_code() -> Result<String, String> {
 }
 
 pub fn open_claude_desktop() -> Result<String, String> {
-    Command::new("open")
-        .arg("-a")
-        .arg("Claude")
-        .spawn()
-        .map_err(|e| format!("Failed to open Claude Desktop: {}", e))?;
+    // OpenClaw 是命令行工具，使用 iTerm2 打开
+    let script = r#"tell application "iTerm"
+        activate
+        create window with default profile
+        select first window
+        tell current session of current window
+            write text "openclaw"
+        end tell
+    end tell"#;
 
-    Ok("Claude Desktop opened".to_string())
+    Command::new("osascript")
+        .arg("-e")
+        .arg(script)
+        .spawn()
+        .map_err(|e| format!("Failed to start OpenClaw: {}", e))?;
+
+    Ok("OpenClaw started".to_string())
 }
 
 pub fn open_cursor() -> Result<String, String> {
@@ -71,4 +81,12 @@ fn get_env_file_path() -> Result<std::path::PathBuf, String> {
     }
 
     Ok(env_file)
+}
+
+/// Escape path for safe interpolation in AppleScript
+/// Prevents command injection by escaping single quotes
+fn escape_path_for_applescript(path: &std::path::Path) -> String {
+    path.to_string_lossy()
+        .replace('\'', "\\'")  // Escape single quotes
+        .to_string()
 }
